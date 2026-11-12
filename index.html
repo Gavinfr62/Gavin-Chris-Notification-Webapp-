@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#8f1d2c" />
+    <title>Campus Today Board</title>
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="Campus weather and announcements board">
+      <section class="urgent-banner" id="urgentBanner" aria-labelledby="urgentHeading" hidden>
+        <h2 id="urgentHeading">Urgent campus updates</h2>
+        <p id="urgentFreshness" class="updated"></p>
+        <div id="urgentBannerText"></div>
+      </section>
+      <p id="refreshStatus" class="updated refresh-status" role="status"></p>
+      <section class="hero-panel" aria-labelledby="weather-heading">
+        <div class="top-row">
+          <button class="icon-button" type="button" aria-label="Campus location">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21s7-5.1 7-12a7 7 0 0 0-14 0c0 6.9 7 12 7 12Z" />
+              <circle cx="12" cy="9" r="2.4" />
+            </svg>
+          </button>
+          <div>
+            <p class="eyebrow">Seton Hill University</p>
+            <h1 id="weather-heading">Greensburg, PA</h1>
+            <p class="hero-date" id="dateLabel">Tuesday, May 5</p>
+          </div>
+          <button class="icon-button" type="button" aria-label="Refresh weather and announcements" id="refreshButton">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 1-15.5 6.2" />
+              <path d="M3 12A9 9 0 0 1 18.5 5.8" />
+              <path d="M18.5 2.8v3h-3" />
+              <path d="M5.5 21.2v-3h3" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="weather-stage" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="cloud cloud-a"></div>
+          <div class="cloud cloud-b"></div>
+          <div class="rain rain-a"></div>
+          <div class="rain rain-b"></div>
+        </div>
+
+        <div class="current-weather">
+          <div>
+            <p class="temp" id="currentTemp">68°</p>
+            <p class="condition" id="conditionLabel">Partly sunny</p>
+          </div>
+          <div class="weather-note" id="weatherNote">
+            Loading campus weather.
+          </div>
+        </div>
+      </section>
+
+      <section class="metric-grid" aria-label="Weather details">
+        <article>
+          <span>Rain</span>
+          <strong id="rainMetric">24%</strong>
+        </article>
+        <article>
+          <span>Wind</span>
+          <strong id="windMetric">8 mph</strong>
+        </article>
+        <article>
+          <span>Sunset</span>
+          <strong id="sunsetMetric">7:58</strong>
+        </article>
+        <article>
+          <span>High / Low</span>
+          <strong id="highLowMetric">73° / 56°</strong>
+        </article>
+      </section>
+
+      <section class="forecast-section" aria-labelledby="forecast-heading">
+        <div class="section-head">
+          <h2 id="forecast-heading">Next few hours</h2>
+          <span class="source-pill" id="weatherSource">Loading</span>
+        </div>
+        <p id="weatherChecked" class="updated"></p>
+        <div class="forecast-strip" id="forecastStrip"></div>
+      </section>
+
+      <section class="board-section happenings" aria-labelledby="board-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="board-heading">Campus announcements</h2>
+            <p class="updated" id="updatedLabel">Updated today</p>
+          </div>
+          <div class="board-status">
+            <span class="feed-pill" id="feedStatus">Loading feed</span>
+            <span class="count-pill" id="boardCount">0</span>
+          </div>
+        </div>
+        <div class="preferences-toolbar">
+          <button class="text-button" id="preferencesButton" type="button">Choose my notifications</button>
+          <label class="browse-choice"><input id="personalizedBoard" type="checkbox"> My interests + General</label>
+        </div>
+        <p class="updated" id="preferencesStatus" role="status"></p>
+        <div class="tabs board-tabs" role="tablist" aria-label="Announcement range">
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-board="daily">Today</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-board="weekly">Week</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-board="archive">Past</button>
+        </div>
+        <div class="event-list" id="boardList"></div>
+      </section>
+    </main>
+
+    <dialog id="preferencesDialog" aria-labelledby="preferencesTitle">
+      <form id="preferencesForm">
+        <h2 id="preferencesTitle">Choose my notifications</h2>
+        <p class="dialog-intro">Choose the topics you want to follow. General campus updates are always included.</p>
+        <p class="dialog-note">Saved on this browser. Phone alerts will be available in a future update.</p>
+        <fieldset id="tagChoices"><legend>Your interests</legend></fieldset>
+        <div class="dialog-actions">
+          <button type="button" class="text-button" id="cancelPreferences">Cancel</button>
+          <button type="submit" class="primary-button">Save preferences</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="eventDialog" aria-labelledby="eventTitle">
+      <form method="dialog" class="dialog-close"><button class="text-button" aria-label="Close event details">Close</button></form>
+      <h2 id="eventTitle"></h2>
+      <div id="eventTags" class="tag-row"></div>
+      <dl id="eventMetadata"></dl>
+      <p id="eventDescription"></p>
+      <a id="eventLink" class="primary-button" target="_blank" rel="noopener noreferrer" hidden>View event website</a>
+    </dialog>
+    <script src="config.js"></script>
+    <script src="announcements.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

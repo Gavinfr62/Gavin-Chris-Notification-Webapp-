@@ -1,0 +1,10 @@
+type,status,board,date,label,title,body,category,tag,priority,submitted_by,updated,tags,details,location,time,organizer,url,expires_at
+meta,,,,,,,,,,,,Updated by Campus Life at 9:15 AM,,,,,,,
+announcement,approved,daily,2026-05-11,9:00 AM,Student services pop-up,"Stop by the main lobby for help with registration, billing, and campus accounts.",student-services,Services,,Student Services,,,,,,,,
+announcement,approved,daily,2026-05-11,10:00 AM,General campus reminder,Check today's board for updates before heading across campus.,general,General,,Campus Office,,,,,,,,
+announcement,approved,daily,2026-05-11,2:00 PM,Gallery walk-through,Student artists will be available to talk about the spring showcase pieces.,visual-arts,Visual arts,,Art Club,,,,,,,,
+announcement,approved,daily,2026-05-11,3:30 PM,Theater rehearsal open house,The performing arts club is welcoming new students for backstage and acting roles.,performing-arts,Performing arts,,Theater Club,,,,,,,,
+announcement,approved,weekly,2026-05-13,Wednesday,Career prep table,Resume reviews and internship questions in the student center.,academic,Academic,,Career Center,,,,,,,,
+announcement,approved,weekly,2026-05-16,Saturday,Home game watch party,Meet in the lounge for snacks and the livestream.,athletics,Athletics,,Athletics,,,,,,,,
+announcement,approved,auto,2026-05-11,All day,Class cancellation notice,Afternoon classes in Founders Hall are cancelled. Check email for instructor updates.,general,General,urgent,Academic Affairs,,,,,,,,
+announcement,draft,archive,2026-05-10,Monday,Library extended hours,The library stayed open late for project week.,academic,Academic,,Library,,,,,,,,
