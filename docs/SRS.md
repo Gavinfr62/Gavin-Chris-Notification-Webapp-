@@ -1,0 +1,58 @@
+# Software Requirements Specification
+
+## Document control
+
+Project — Seton Hill University Campus Today Board  
+Course — SCS 374 Software Engineering  
+Team — Gavin and Chris  
+Revision — 0.2, December 8, 2026  
+Status — Submission draft based on the implementation and project discussion. Instructor-approved scope must still be confirmed.
+
+## Purpose and scope
+
+The application gives students a central place to browse campus announcements, inspect event details, follow interests, and view Greensburg weather. Publishers maintain approved posts in Google Sheets. The website is hosted on Netlify and adapts to phone, tablet, and desktop screens.
+
+The implemented release supports in-app announcements and preferences. Device push notifications are a planned extension. If the approved proposal requires phone alerts, that requirement remains incomplete.
+
+## Users and dependencies
+
+Students browse and personalize the board. Publishers create and approve sheet rows. A maintainer configures the feed and deploys releases. Live information depends on the published Google Sheet, the Open-Meteo weather service, and network availability. Access to the editing sheet is controlled through Google account permissions.
+
+## Functional requirements and acceptance criteria
+
+| ID | Requirement | Acceptance criterion | Status |
+|---|---|---|---|
+| FR-01 | Display approved, complete announcements | Approved rows with nonblank titles appear. Draft and blank-title rows do not. | Implemented; automated test |
+| FR-02 | Sort posts by date | With auto selected, today's dates appear in Today, future dates in Week, and past dates in Past. | Implemented; automated test |
+| FR-03 | Support manual board assignment | daily, weekly, and archive override automatic placement. Unknown board names are excluded. | Implemented; automated test |
+| FR-04 | Save student interests | Saving interests changes the personalized view and restores choices on reload in the same browser. | Implemented; automated test |
+| FR-05 | Include General and match multiple tags | General remains included. Matching any selected tag displays a post once. | Implemented; automated test |
+| FR-06 | Allow browsing all posts | Switching off the interest filter displays all approved posts in the selected tab. | Implemented; automated test |
+| FR-07 | Open event details | Clicking a card shows the full description and supplied metadata. Only valid HTTP/HTTPS links appear. | Implemented; automated test |
+| FR-08 | Display relevant urgent notices across tabs | General and subscribed urgent posts appear above weather even when Past is selected. Expired or past-dated notices are excluded. | Implemented; automated test |
+| FR-09 | Refresh both sources | One refresh checks announcements and weather. A second overlapping attempt creates no duplicate requests. | Implemented; automated test |
+| FR-10 | Show freshness and recover from failure | Failed announcement checks retain saved posts and the original successful timestamp. A successful empty feed clears old posts. | Implemented; automated test |
+| FR-11 | Display current and upcoming weather | Forecast begins at the current campus hour using the corresponding temperature/rain values. | Implemented; automated test |
+| FR-12 | Support offline app-shell caching | Installation caches runtime files, failed page requests use saved content, and feed requests retain their own freshness handling. | Worker logic tested; actual offline installation pending |
+| FR-13 | Deliver tag-based phone alerts | Approved posts reach matching subscribed devices once, and opening an alert opens its details. | Planned; not implemented |
+
+## Quality requirements
+
+| ID | Requirement | Verification |
+|---|---|---|
+| NFR-01 | Adapt to phone, tablet, and desktop widths | Manual checks at 375, 768, and 1280 pixels, plus real devices |
+| NFR-02 | Provide keyboard-operable controls and labeled dialogs | Manual Tab, Enter, Escape, and focus-return checks |
+| NFR-03 | Render feed content safely | Automated HTML-escaping and URL-protocol tests |
+| NFR-04 | Remain usable when external services fail | Automated failure, saved-data, and overlapping-refresh tests |
+| NFR-05 | Provide repeatable quality checks | npm scripts for lint, tests, and coverage; GitHub CI configuration |
+| NFR-06 | Document setup and maintenance | README includes local execution, feed configuration, deployment, and limitations |
+
+## Data rules
+
+Dates should use YYYY-MM-DD. Expiration should include a timezone offset. Tags use semicolon-separated slugs. Empty titles never produce cards. General is the default when no tag/category exists. The Week view currently includes all future dates. The published sheet should contain only information appropriate for students.
+
+## Acceptance and outstanding decisions
+
+The automated tests cover the implemented business rules using simulated services. Final acceptance requires the manual tests in TEST-REPORT.md, confirmation of the instructor-approved scope, and a successful deployment of this revision.
+
+Decisions pending include launch publishers, the final tag list, whether push alerts belong in the required submission, and responsibility for maintenance after the course.

@@ -96,6 +96,15 @@ let currentWeather = null;
 let urgentItems = [];
 let refreshing = false;
 
+function removeUntitledPosts(board) {
+  return {
+    ...board,
+    ...Object.fromEntries(["daily", "weekly", "archive"].map((key) => [
+      key, board[key].filter((item) => item.title.trim()),
+    ])),
+  };
+}
+
 function validBoard(board) {
   return board && ["daily", "weekly", "archive"].every((key) =>
     Array.isArray(board[key]) && board[key].every((item) => item && typeof item === "object" && typeof item.title === "string"));
@@ -104,7 +113,7 @@ function validBoard(board) {
 try {
   const saved = JSON.parse(localStorage.getItem(savedBoardKey));
   if (feedUrl && saved?.feedUrl === feedUrl && validBoard(saved.board) && Number.isFinite(Date.parse(saved.checkedAt))) {
-    campusBoard = saved.board;
+    campusBoard = removeUntitledPosts(saved.board);
     lastBoardCheck = saved.checkedAt;
   }
 } catch {
@@ -389,12 +398,19 @@ function renderWeather(weather, isFallback = false) {
   sunsetMetric.textContent = formatTime(daily.sunset[0]);
   highLowMetric.textContent = `${high}° / ${low}°`;
 
-  forecastStrip.innerHTML = weather.hourly.time
-    .slice(0, 8)
-    .map((time, index) => {
+  // API timestamps share campus local time. Compare those strings directly so
+  // a viewer in another time zone still sees the correct forecast hours.
+  const currentHour = weather.current.time?.slice(0, 13);
+  const firstHour = currentHour
+    ? weather.hourly.time.findIndex((time) => time.slice(0, 13) >= currentHour)
+    : 0;
+  const forecastTimes = firstHour < 0 ? [] : weather.hourly.time.slice(firstHour, firstHour + 8);
+  forecastStrip.innerHTML = forecastTimes
+    .map((time, offset) => {
+      const index = firstHour + offset;
       const temp = round(weather.hourly.temperature_2m[index]);
       const rainChance = round(weather.hourly.precipitation_probability[index]);
-      const label = index === 0 ? "Now" : formatHour(time);
+      const label = offset === 0 && currentHour === time.slice(0, 13) ? "Now" : formatHour(time);
       return `
         <article class="forecast-card">
           <span>${escapeHtml(label)}</span>
@@ -557,7 +573,7 @@ function boardFromRows(rows) {
     const boardName = requestedBoard && requestedBoard !== "auto" ? requestedBoard : boardFromDate(eventDate);
     const status = record.status;
     if (!["daily", "weekly", "archive"].includes(boardName)) return;
-    if (!isVisibleStatus(status)) return;
+    if (!isVisibleStatus(status) || !record.title) return;
 
     const labelKey = boardName === "daily" ? "time" : boardName === "weekly" ? "day" : "date";
     const displayLabel = record.label
@@ -574,7 +590,7 @@ function boardFromRows(rows) {
       tags: record.tags || record.category || record.tag,
       details: record.details || record.description,
       eventDate: record.date || record["event-date"],
-      eventTime: record.time || (boardName === "daily" ? record.label : ""),
+      eventTime: record.time || (boardName === "daily" ? record.label : "") || "",
       location: record.location,
       organizer: record.organizer || record["submitted-by"],
       url: record.url || record.link,
@@ -605,7 +621,7 @@ async function loadAnnouncementFeed() {
       ? JSON.parse(text) : boardFromRows(parseCsv(text));
     if (!validBoard(nextBoard)) throw new Error("Invalid announcement feed");
     // An empty successful feed replaces older posts, including urgent notices.
-    campusBoard = nextBoard;
+    campusBoard = removeUntitledPosts(nextBoard);
     lastBoardCheck = new Date().toISOString();
     boardIsLive = true;
     try {
