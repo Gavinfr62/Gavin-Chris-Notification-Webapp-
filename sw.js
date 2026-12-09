@@ -1,5 +1,5 @@
 // Change this name when app files change so phones get the newest version.
-const CACHE_NAME = "today-board-v19";
+const CACHE_NAME = "today-board-v21";
 
 // These are the files saved for faster loading and basic phone support.
 const FILES = [
@@ -25,7 +25,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith("today-board-") && key !== CACHE_NAME).map((key) => caches.delete(key))))
       .then(() => self.clients.claim()),
   );
 });
@@ -37,9 +37,9 @@ self.addEventListener("fetch", (event) => {
     // Try the network first, then fall back to saved files if needed.
     fetch(event.request)
       .then((response) => {
-        if (event.request.url.startsWith(self.location.origin)) {
+        if (response.ok && new URL(event.request.url).origin === self.location.origin) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)));
         }
         return response;
       })

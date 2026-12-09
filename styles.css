@@ -38,8 +38,8 @@ button {
 }
 
 .app-shell {
-  /* Keeps the layout narrow so it feels like a phone app. */
-  width: min(100%, 430px);
+  /* Expands with the viewport up to a comfortable desktop width. */
+  width: min(100%, 1200px);
   min-height: 100vh;
   margin: 0 auto;
   padding: 18px 14px 28px;
@@ -568,8 +568,6 @@ h2 {
 
 @media (min-width: 720px) {
   body {
-    display: grid;
-    place-items: center;
     padding: 24px;
   }
 
@@ -667,3 +665,54 @@ dialog h2 { font-size: 1.25rem; line-height: 1.35; }
 }
 .urgent-notice span { display: block; margin-top: 5px; }
 #refreshButton:disabled { opacity: .55; cursor: wait; }
+
+/* Let each column size independently, including the scrolling forecast strip. */
+.dashboard-layout,
+.weather-column,
+.board-section {
+  min-width: 0;
+}
+
+.board-section .section-head {
+  flex-wrap: wrap;
+}
+
+.event-card {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 600px) {
+  .app-shell {
+    padding: 24px;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .dashboard-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: 28px;
+  }
+
+  .board-section {
+    margin-top: 0;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .board-section h2 {
+    font-size: 1.3rem;
+  }
+
+  .event-card {
+    padding: 16px;
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+}

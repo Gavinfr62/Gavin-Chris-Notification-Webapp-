@@ -1,68 +1,127 @@
 # Campus Today Board
 
-A mobile-first weather and campus announcements prototype for Greensburg, PA.
+A responsive campus announcements and Greensburg weather application developed for the Seton Hill University software engineering class project.
 
-Open `index.html` in a browser to preview it. For PWA behavior, serve the folder locally and open the local URL on a phone or browser.
+[Live application](https://celebrated-marigold-561838.netlify.app/)
 
-## Daily Update Workflow
+The live application may lag behind this source folder until a new deployment is uploaded.
 
-There are two ways to update announcements.
+## Features
 
-### Fast Prototype Update
+- Approved announcements from a published Google Sheet CSV feed
+- Today, Week, and Past views with automatic date sorting
+- Multiple interest tags, browser-saved preferences, and General announcements
+- Detail windows containing full descriptions, location, time, organizer, and optional links
+- Relevant urgent notices above the weather, with expiration support
+- Combined announcement/weather refresh and last-successful-check timestamps
+- Saved announcements when the live feed cannot be reached
+- Phone, tablet, and desktop layouts
+- Installable app metadata and a service worker that caches the application shell
 
-1. Open `announcements.js`.
-2. Edit the `daily`, `weekly`, and `archive` lists.
-3. Update `updatedLabel`.
-4. Save and publish/deploy the site again.
+Phone push notifications and preference synchronization across devices are planned features. The current preference selector controls the in-app view.
 
-### Easier Admin Feed Update
+## Run locally
 
-Use a published CSV feed so the app can update announcements without changing code.
+The website uses plain HTML, CSS, and JavaScript. It needs no frontend compilation.
 
-1. Copy the columns from `announcement-feed-template.csv` into a Google Sheet or similar spreadsheet.
-2. Fill in rows using these columns: `type`, `status`, `board`, `date`, `label`, `title`, `body`, `category`, `tag`, `priority`, `submitted_by`, `updated`.
-3. Publish/export the sheet as a CSV link.
-4. Paste that CSV link into `config.js` as `announcementsFeedUrl`.
-5. Deploy once. After that, editing the sheet updates the announcement board for users when they reload the app.
+From this directory, with Python 3 installed:
 
-Only rows with `status` set to `approved`, `published`, or `live` appear in the app. This lets clubs submit announcements while you keep control over what gets published.
+```sh
+python3 -m http.server 8000
+```
 
-Use `priority` set to `urgent` for cancellations, closures, room changes, or other campus-wide notices that should appear first with an urgent badge.
+Open `http://localhost:8000`. Use HTTPS on a hosted site for service-worker and installation behavior. Opening HTML directly from disk is unsuitable for a complete offline/PWA test.
 
-Use `board` as `today`, `week`, `past`, or `auto`. If `board` is `auto`, the app uses the `date` column to place the announcement under Today, Week, or Past.
+## Install development tools and run checks
 
-Optional: add one row with `type` set to `meta` and put a phrase like `Updated by Campus Life at 9:15 AM` in the `updated` column. The app will show that as the board update text.
+Install Node.js 22.13 or newer with npm. From this directory:
 
-For club submissions, see `google-form-workflow.md`.
+```sh
+npm ci
+npm run lint
+npm test
+npm run test:coverage
+```
 
-Users only need to open the app. They will see live Greensburg weather and the current announcement lists.
+The lockfile fixes the installed dependency versions. Coverage reports are generated in `coverage/`. Open `coverage/index.html` to inspect the report.
 
-## Announcement Format
+The GitHub workflow in `.github/workflows/ci.yml` runs lint and coverage tests on pushes to main and pull requests targeting main. A local passing result does not establish that a GitHub workflow has run.
 
-Each announcement has a time or day, a title, and a short body. Daily announcements can also have a small tag like `Campus`, `Academic`, or `Today`.
+## Configure the announcement feed
 
-Announcements can include a `category` so the app can label each item. Current categories are:
+1. Create a sheet using the header names below or the supplied CSV template.
+2. Publish the intended sheet as CSV.
+3. Put its published CSV address in `announcementsFeedUrl` in `config.js`.
+4. Deploy the website.
+5. Maintain announcement content in the sheet and press Refresh in the app.
 
-- `performing-arts`
-- `visual-arts`
-- `athletics`
-- `academic`
-- `campus-life`
-- `student-services`
-- `general`
+Published sheet contents are accessible to readers of the feed. Keep internal moderation notes and private contact details outside the published sheet.
 
-Use `general` for campus-wide announcements such as class cancellations, closures, and major campus reminders.
+| Field | Behavior |
+|---|---|
+| status | Use approved to publish and draft while preparing a post. Empty status is hidden. |
+| title | Required nonblank headline. Incomplete rows are skipped. |
+| body | Brief description on the card. |
+| date | Event date, preferably YYYY-MM-DD. Used for automatic sorting. |
+| board | Blank or auto sorts by date. daily, weekly, and archive manually select a view. |
+| tags | Semicolon-separated interests, such as visual-arts;clubs. Overrides category and tag. |
+| label | Short card label. |
+| time | Event time shown in details. |
+| details | Full description. Falls back to body when empty. |
+| location | Building, room, or meeting place. |
+| submitted_by | Organizer name. The optional organizer field takes precedence. |
+| priority | urgent adds an urgent badge and may show the top banner. |
+| url | Optional HTTP or HTTPS event/registration link. |
+| expires_at | Optional ISO timestamp, including offset, for urgent-banner expiration. |
+| category / tag | Legacy fallback fields when tags is empty. |
+| type / updated | Legacy metadata compatibility. The UI shows its own check timestamp. |
 
-## Demo Flow
+Built-in tags are general, visual-arts, performing-arts, athletics, academic, campus-life, student-services, and clubs. New feed tags also appear in the preference chooser.
 
-1. Point out the live Greensburg weather panel.
-2. Show rain, wind, sunset, and high/low.
-3. Scroll through the next few hours.
-4. Switch between Today, Week, and Past campus announcements.
-5. Add an approved Sheet row and refresh the app to show the live update.
+General is always included in the personalized view. Following any tag on a post is enough to match it. Browsing all announcements does not change the saved interests that control urgent notices.
 
-## Next Build Steps
+Week currently contains all future events, including those more than seven days away. Expiration affects the urgent banner, not removal of the card from its board tab. Recalculation occurs when the board renders or refreshes.
 
-- Add the real campus name and real announcement examples.
-- Choose where the app will be hosted.
-- Add app icons for installable PWA polish.
+## Deployment
+
+For a manual Netlify deployment, publish these runtime files at the site root:
+
+```text
+index.html
+styles.css
+app.js
+announcements.js
+config.js
+sw.js
+manifest.webmanifest
+icons/
+```
+
+The deployment ZIP supplied with the submission contains only these files. Keep the development tools, tests, and documentation in GitHub. Increment the service-worker cache version when changing cached assets. This version uses today-board-v21.
+
+After deployment, test the live URL, refresh both feeds, open event details, and confirm preferences survive a reload.
+
+## Project structure
+
+| Path | Responsibility |
+|---|---|
+| index.html / styles.css | Accessible page structure and responsive layout |
+| app.js | Feed parsing, preferences, weather, rendering, and refresh coordination |
+| announcements.js | Bundled sample posts for an unavailable/unconfigured feed |
+| config.js | Published feed address |
+| sw.js | Application-shell cache and offline request fallback |
+| tests/ | Automated application and service-worker tests |
+| docs/ | Requirements, architecture, verification, history, and rubric checklist |
+
+## Submission documentation
+
+- [Requirements and acceptance criteria](docs/SRS.md)
+- [Architecture and design decisions](docs/ARCHITECTURE.md)
+- [Test results and manual test checklist](docs/TEST-REPORT.md)
+- [Development history and contribution statement](docs/DEVELOPMENT-HISTORY.md)
+- [Rubric evidence and remaining tasks](docs/SUBMISSION-CHECKLIST.md)
+- [User stories and current backlog](docs/BACKLOG.md)
+
+## Known limitations
+
+Push delivery is unfinished. Preferences are specific to a browser. Actual device compatibility, keyboard focus behavior, and installation/offline flows require manual testing. Browser date/time handling outside the campus time zone needs further verification. Application logic remains concentrated in app.js, and modular decomposition is a future maintainability improvement.
