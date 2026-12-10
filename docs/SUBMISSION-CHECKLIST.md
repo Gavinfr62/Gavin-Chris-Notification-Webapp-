@@ -9,11 +9,12 @@ Deadline reported by student — Thursday, December 10, 2026
 - [x] Current user-story backlog and acceptance criteria documented in BACKLOG.md.
 - [x] Current project board and seven delivery issues created and inspected (December 9). Earlier sprint history remains unverified.
 - [x] Link each remaining task to a story and acceptance criteria.
-- [ ] Record real planning, stand-up, review, and retrospective evidence where it exists.
+- [x] Record Gavin’s retrospective account of weekly goals, every-other-week reviews with Chris, and lessons learned in SCRUM-RETROSPECTIVE.md.
+- [ ] Supply contemporaneous meeting records or stand-up evidence if available; none is asserted by the retrospective.
 - [ ] Supply actual sprint boundaries and progress/velocity evidence.
 - [ ] Confirm completed work against the agreed scope.
 
-The newly written backlog is retrospective. Historical sprint practice remains unverified.
+The backlog and process account are retrospective. Gavin recalls weekly goals and roughly two-week feature/review periods. Exact sprint boundaries and velocity remain unverified. He believes all intended features were completed; instructor acceptance and the remaining test matrix are separate checks.
 
 ## GitHub workflow and collaboration — 25 points
 
@@ -60,6 +61,7 @@ Gavin reported that completed work so far was his. Chris Duran provided usabilit
 - [x] Automated tests, lint configuration, and local results
 - [x] CI workflow ready for GitHub
 - [x] Retrospective development history
+- [x] Retrospective planning/review account based on Gavin’s recollection
 - [x] Current user-story backlog
 - [x] Verified live deployment of the final revision
 - [ ] Real GitHub process evidence and review links

@@ -32,3 +32,7 @@ December 9: PR #8 merged after review readiness was confirmed. Tests and CI pass
 December 10: Gavin reported that a newly created Sheet announcement arrived on his iPhone as a Campus Today notification. PR #9 merged into main at commit `30b267944d097fa0e0a5f20ea5c7efd995f7f2e3`. Post-merge CI passed, and Netlify published main at 12:20 AM Eastern. Documentation and presentation were updated to reflect the delivered feature and remaining device checks.
 
 Evidence: [PR #9](https://github.com/Gavinfr62/Gavin-Chris-Notification-Webapp-/pull/9), [main CI](https://github.com/Gavinfr62/Gavin-Chris-Notification-Webapp-/actions/runs/48478318362), [production deploy](https://app.netlify.com/projects/celebrated-marigold-561838/deploys/6b1a3680a379426f2695928f).
+
+## Planning recollection collected December 10
+
+Gavin recalls starting approximately twelve weeks earlier, setting weekly goals himself with input from Chris, and checking in with Chris every other week. They aimed to complete a feature in most of those periods. Gavin demonstrated working and unfinished features; they agreed on the most important next work. He reports that UI additions went well, while prioritization and finishing the work were difficult, and believes all intended features were completed. See [SCRUM-RETROSPECTIVE.md](SCRUM-RETROSPECTIVE.md) for the account and its evidence limits.
