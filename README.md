@@ -18,7 +18,7 @@ The live application may lag behind this source folder until a new deployment is
 - Phone, tablet, and desktop layouts
 - Installable app metadata and a service worker that caches the application shell
 
-Phone push notifications and preference synchronization across devices are planned features. The current preference selector controls the in-app view.
+Phone push notifications now have a local Netlify Functions implementation. Production configuration and real-device acceptance remain pending. See [Phone notification setup](docs/PHONE-NOTIFICATIONS.md). Preferences remain specific to each browser/device.
 
 ## Run locally
 
@@ -124,4 +124,8 @@ After deployment, test the live URL, refresh both feeds, open event details, and
 
 ## Known limitations
 
-Push delivery is unfinished. Preferences are specific to a browser. Actual device compatibility, keyboard focus behavior, and installation/offline flows require manual testing. Browser date/time handling outside the campus time zone needs further verification. Application logic remains concentrated in app.js, and modular decomposition is a future maintainability improvement.
+Push delivery code is implemented locally but has not yet passed a production device test. Preferences are specific to a browser. Actual device compatibility, keyboard focus behavior, and installation/offline flows require manual testing. Browser date/time handling outside the campus time zone needs further verification. Application logic remains concentrated in app.js, and modular decomposition is a future maintainability improvement.
+
+## Deploying the notification-enabled revision
+
+Use `npm run build` and publish `dist` with the Netlify functions in `netlify/functions`. A runtime-only ZIP upload cannot deploy the sender. Follow [PHONE-NOTIFICATIONS.md](docs/PHONE-NOTIFICATIONS.md) for private environment keys, opt-in, delivery behavior and acceptance checks.

@@ -4,13 +4,20 @@
   "private": true,
   "description": "Seton Hill campus announcements and weather web application",
   "scripts": {
-    "lint": "eslint app.js announcements.js config.js sw.js tests",
+    "lint": "eslint app.js push.js announcements.js config.js sw.js tests lib netlify scripts",
     "test": "node --test tests/*.test.cjs",
-    "test:coverage": "c8 --check-coverage --lines 70 --branches 70 --functions 70 --statements 70 --all --include app.js --include sw.js --reporter=text --reporter=json-summary --reporter=html node --test tests/*.test.cjs"
+    "test:coverage": "c8 --check-coverage --lines 70 --branches 70 --functions 70 --statements 70 --all --include app.js --include sw.js --include push.js --include \"lib/**/*.mjs\" --include \"netlify/functions/**/*.mjs\" --reporter=text --reporter=json-summary --reporter=html node --test tests/*.test.cjs",
+    "build": "node scripts/build.mjs",
+    "push:keys": "node scripts/push-keys.mjs"
   },
   "devDependencies": {
+    "c8": "^10.0.0",
     "eslint": "^9.0.0",
-    "jsdom": "^26.0.0",
-    "c8": "^10.0.0"
+    "jsdom": "^26.0.0"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "csv-parse": "^7.0.3",
+    "web-push": "^4.0.0"
   }
 }

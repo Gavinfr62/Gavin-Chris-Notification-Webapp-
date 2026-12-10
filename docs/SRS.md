@@ -12,7 +12,7 @@ Status — Submission draft based on the implementation and project discussion. 
 
 The application gives students a central place to browse campus announcements, inspect event details, follow interests, and view Greensburg weather. Publishers maintain approved posts in Google Sheets. The website is hosted on Netlify and adapts to phone, tablet, and desktop screens.
 
-The implemented release supports in-app announcements and preferences. Device push notifications are a planned extension. If the approved proposal requires phone alerts, that requirement remains incomplete.
+The implemented release supports in-app announcements and preferences. Device push notification code has been added using Netlify Functions and Blobs. Production setup and real-device delivery remain unverified; the requirement is not accepted until those checks pass.
 
 ## Users and dependencies
 
@@ -56,3 +56,7 @@ Dates should use YYYY-MM-DD. Expiration should include a timezone offset. Tags u
 The automated tests cover the implemented business rules using simulated services. Final acceptance requires the manual tests in TEST-REPORT.md, confirmation of the instructor-approved scope, and a successful deployment of this revision.
 
 Decisions pending include launch publishers, the final tag list, whether push alerts belong in the required submission, and responsibility for maintenance after the course.
+
+## Phone push extension — December 9
+
+Opted-in devices receive new, explicitly approved General posts and posts matching saved interests. Existing posts do not alert on initial registration. Students can test and disable alerts. The sender checks about every five minutes, with delivery subject to hosting, browser and operating-system behavior. iPhone requires a Home Screen installation. See PHONE-NOTIFICATIONS.md for exact acceptance checks and data handling.

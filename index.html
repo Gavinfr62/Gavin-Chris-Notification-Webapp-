@@ -106,6 +106,14 @@
           <label class="browse-choice"><input id="personalizedBoard" type="checkbox"> My interests + General</label>
         </div>
         <p class="updated" id="preferencesStatus" role="status"></p>
+        <section class="push-settings" aria-label="Device notifications">
+          <div class="preferences-toolbar">
+            <button id="enablePush" class="text-button" type="button" disabled>Enable phone notifications</button>
+            <button id="testPush" class="text-button" type="button" hidden>Send test notification</button>
+            <button id="disablePush" class="text-button" type="button" hidden>Turn off notifications</button>
+          </div>
+          <p id="pushStatus" class="updated" role="status">Checking notification support…</p>
+        </section>
         <div class="tabs board-tabs" role="tablist" aria-label="Announcement range">
           <button class="tab active" type="button" role="tab" aria-selected="true" data-board="daily">Today</button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-board="weekly">Week</button>
@@ -120,7 +128,7 @@
       <form id="preferencesForm">
         <h2 id="preferencesTitle">Choose my notifications</h2>
         <p class="dialog-intro">Choose the topics you want to follow. General campus updates are always included.</p>
-        <p class="dialog-note">Saved on this browser. Phone alerts will be available in a future update.</p>
+        <p class="dialog-note">Saved on this browser. When device notifications are enabled, these interests also control your alerts.</p>
         <fieldset id="tagChoices"><legend>Your interests</legend></fieldset>
         <div class="dialog-actions">
           <button type="button" class="text-button" id="cancelPreferences">Cancel</button>
@@ -139,5 +147,6 @@
     <script src="config.js"></script>
     <script src="announcements.js"></script>
     <script src="app.js"></script>
+    <script src="push.js"></script>
   </body>
 </html>
