@@ -140,7 +140,7 @@ async function fetchUpdate(url) {
 }
 
 
-// Preferences apply to this browser and can later be used for push subscriptions.
+// Preferences apply to this browser and its push subscription.
 const preferencesKey = "campus-today-preferences-v1";
 let selectedTags = null;
 try {
@@ -232,6 +232,7 @@ document.querySelector("#preferencesForm").addEventListener("submit", (event) =>
   preferencesDialog.close();
   renderBoard();
   document.querySelector("#preferencesStatus").textContent = message;
+  window.dispatchEvent(new CustomEvent("campus-preferences-changed", { detail: selectedTags }));
 });
 personalizedBoard.addEventListener("change", renderBoard);
 boardList.addEventListener("click", (event) => {

@@ -56,4 +56,8 @@ Announcement content is escaped or assigned as text. Event links accept HTTP and
 
 ## Remaining architecture work
 
-Push subscriptions, server-side notification delivery, cross-device preferences, and modular extraction from app.js remain future work. The application is a campus information board whose current implementation has no guaranteed emergency-alert delivery mechanism.
+Push subscriptions and server-side delivery now have a local implementation. Cross-device account preferences and further modular extraction from app.js remain future work. The application is a campus information board whose current implementation has no guaranteed emergency-alert delivery mechanism.
+
+## Push architecture
+
+`push.js` obtains browser permission and registers a PushManager subscription. `push-config` exposes only the VAPID public key. `push-subscription` validates device endpoints, saves interests and supports a targeted test and removal. `push-dispatch` runs every five minutes, loads the CSV feed, filters by approval/date/interests, and sends encrypted Web Push messages. Netlify Blobs stores subscription credentials and recent delivery IDs. The service worker displays notifications and opens the app. Private keys remain in Netlify environment settings. `scripts/build.mjs` publishes an explicit static-file allowlist to `dist`.
