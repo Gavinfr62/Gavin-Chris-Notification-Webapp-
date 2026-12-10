@@ -2,7 +2,7 @@
 
 ## System overview
 
-The browser loads a static website from Netlify. The page loads configuration and bundled sample announcements before app.js starts. The app requests published CSV announcement data and weather data independently, then renders their results.
+The browser loads a static frontend from Netlify, with serverless Functions and Blobs supporting phone notifications. The page loads configuration and bundled sample announcements before app.js starts. The app requests published CSV announcement data and weather data independently, then renders their results.
 
 Google Sheet → published CSV → parser and approval checks → board state → cards and details  
 Student selections → browser storage → filtering and urgent-notice audience  
@@ -36,7 +36,7 @@ These responsibilities are functions in app.js rather than separate modules. HTM
 
 ## Design decisions and tradeoffs
 
-**Static web application.** One frontend supports multiple screen sizes and simple Netlify deployment. Push delivery requires an additional service.
+**Static frontend with serverless push.** One frontend supports multiple screen sizes. Netlify Functions send Web Push messages, and Netlify Blobs persists subscriptions and delivery state.
 
 **Google Sheets publishing.** Publishers can update content without deploying code. Feed publication delays and editable data quality require clear status labels and validation.
 
@@ -56,7 +56,7 @@ Announcement content is escaped or assigned as text. Event links accept HTTP and
 
 ## Remaining architecture work
 
-Push subscriptions and server-side delivery now have a local implementation. Cross-device account preferences and further modular extraction from app.js remain future work. The application is a campus information board whose current implementation has no guaranteed emergency-alert delivery mechanism.
+Push subscriptions and server-side delivery are deployed, with iPhone receipt confirmed by Gavin. Cross-device account preferences and further modular extraction from app.js remain future work. The application is a campus information board whose current implementation has no guaranteed emergency-alert delivery mechanism.
 
 ## Push architecture
 

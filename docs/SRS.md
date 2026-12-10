@@ -5,14 +5,14 @@
 Project — Seton Hill University Campus Today Board  
 Course — SCS 374 Software Engineering  
 Team — Gavin and Chris  
-Revision — 0.2, December 8, 2026  
+Revision — 0.3, December 10, 2026  
 Status — Submission draft based on the implementation and project discussion. Instructor-approved scope must still be confirmed.
 
 ## Purpose and scope
 
 The application gives students a central place to browse campus announcements, inspect event details, follow interests, and view Greensburg weather. Publishers maintain approved posts in Google Sheets. The website is hosted on Netlify and adapts to phone, tablet, and desktop screens.
 
-The implemented release supports in-app announcements and preferences. Device push notification code has been added using Netlify Functions and Blobs. Production setup and real-device delivery remain unverified; the requirement is not accepted until those checks pass.
+The implemented release supports in-app announcements and preferences. Device push notification code has been added using Netlify Functions and Blobs. Production functions are deployed. Gavin confirmed a new Sheet announcement arriving as an iPhone notification. The remaining device and delivery acceptance checks are documented in PHONE-NOTIFICATIONS.md.
 
 ## Users and dependencies
 
@@ -34,7 +34,7 @@ Students browse and personalize the board. Publishers create and approve sheet r
 | FR-10 | Show freshness and recover from failure | Failed announcement checks retain saved posts and the original successful timestamp. A successful empty feed clears old posts. | Implemented; automated test |
 | FR-11 | Display current and upcoming weather | Forecast begins at the current campus hour using the corresponding temperature/rain values. | Implemented; automated test |
 | FR-12 | Support offline app-shell caching | Installation caches runtime files, failed page requests use saved content, and feed requests retain their own freshness handling. | Worker logic tested; actual offline installation pending |
-| FR-13 | Deliver tag-based phone alerts | Approved posts reach matching subscribed devices once, and opening an alert opens its details. | Planned; not implemented |
+| FR-13 | Deliver tag-based phone alerts | New approved General and matching-interest posts alert opted-in devices. Initial registration suppresses backlog. Tapping opens the board. Delivery uses deduplication but is best effort. | Implemented; automated checks pass; iPhone receipt reported; Android and full device matrix pending |
 
 ## Quality requirements
 
@@ -53,7 +53,7 @@ Dates should use YYYY-MM-DD. Expiration should include a timezone offset. Tags u
 
 ## Acceptance and outstanding decisions
 
-The automated tests cover the implemented business rules using simulated services. Final acceptance requires the manual tests in TEST-REPORT.md, confirmation of the instructor-approved scope, and a successful deployment of this revision.
+The automated tests cover the implemented business rules using simulated services. Final acceptance requires the manual tests in TEST-REPORT.md, confirmation of the instructor-approved scope, and confirmation of the remaining device checks. PR #9 is merged and deployed from main on December 10, 2026.
 
 Decisions pending include launch publishers, the final tag list, whether push alerts belong in the required submission, and responsibility for maintenance after the course.
 
