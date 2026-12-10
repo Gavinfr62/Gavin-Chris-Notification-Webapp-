@@ -1,6 +1,5 @@
 # User Stories and Current Backlog
 
-Created retrospectively on December 8, 2026 to organize the implemented product and remaining work. Status reflects source code and automated checks. This document does not establish historical sprint activity.
 
 | ID | User story | Acceptance criteria | Current status |
 |---|---|---|---|
@@ -17,12 +16,3 @@ Created retrospectively on December 8, 2026 to organize the implemented product 
 | US-11 | As a maintainer, I want automated checks so that regressions are caught before merging. | Lint and tests pass locally and on GitHub PRs. | Local and GitHub PR/post-merge checks pass |
 | US-12 | As a teammate, I want understandable setup instructions so that I can run and review the project. | README instructions work from a clean checkout. | Documentation updated; teammate walkthrough pending |
 
-## Remaining work before submission
-
-1. Confirm the required feature scope against the approved proposal.
-2. PR #9 is merged and main CI passed; complete any outstanding substantive peer review evidence.
-3. Complete the manual test matrix and resolve failures.
-4. Main deployed December 10 with functions enabled; retain the deployment and device-test evidence.
-5. Record actual remaining contributions and complete instructor peer evaluations.
-
-Assignees, sprint dates, estimates, and completion links should be entered in the real project board when agreed by the team.
