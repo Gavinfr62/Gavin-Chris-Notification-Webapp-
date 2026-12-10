@@ -15,7 +15,7 @@ This account was assembled on December 8, 2026 from the retained project convers
 
 ## Contribution statement
 
-Gavin reported on December 8 that the work completed so far was his. The provided GitHub screenshot showed Gavin as the single listed contributor. Chris is a named team member, but specific completed contributions by Chris have not been supplied for this record.
+Gavin reported on December 8 that the work completed so far was his. The provided GitHub screenshot showed Gavin as the single listed contributor. Chris Duran provided a usability review, according to Gavin, praising readability and ease of use. No implementation contribution by Chris is asserted.
 
 AI assistance was used for implementation, debugging, test creation, and documentation in this project conversation. Gavin should review the submitted code and explain its behavior, design choices, and limitations. Any course-required AI disclosure should be completed using the instructor's policy.
 
@@ -24,3 +24,11 @@ Future contributions should be added with the actual contributor, date, task, an
 ## What this record can establish
 
 It identifies the features and decisions documented during development. GitHub commit history, PR review history, sprint records, and peer evaluations must be assessed from their own evidence. Newly added documentation or CI configuration does not establish earlier use of those practices.
+
+## December 9–10 delivery updates
+
+December 9: PR #8 merged after review readiness was confirmed. Tests and CI passed; the board deployed. A presentation and explicitly retrospective 12-week chart were prepared. Gavin then requested phone push through the existing Netlify hosting. The implementation added Web Push, Netlify Functions/Blobs and tests (32 total passing).
+
+December 10: Gavin reported that a newly created Sheet announcement arrived on his iPhone as a Campus Today notification. PR #9 merged into main at commit `30b267944d097fa0e0a5f20ea5c7efd995f7f2e3`. Post-merge CI passed, and Netlify published main at 12:20 AM Eastern. Documentation and presentation were updated to reflect the delivered feature and remaining device checks.
+
+Evidence: [PR #9](https://github.com/Gavinfr62/Gavin-Chris-Notification-Webapp-/pull/9), [main CI](https://github.com/Gavinfr62/Gavin-Chris-Notification-Webapp-/actions/runs/48478318362), [production deploy](https://app.netlify.com/projects/celebrated-marigold-561838/deploys/6b1a3680a379426f2695928f).

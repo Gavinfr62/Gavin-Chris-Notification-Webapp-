@@ -1,6 +1,6 @@
 # Phone notifications
 
-Implementation status: local implementation and automated checks. Production configuration and real-device delivery are still required.
+Implementation status: PR #9 merged and deployed from main on December 10, 2026. Gavin confirmed that a newly created Google Sheet announcement appeared on his iPhone as a notification from Campus Today. This is a user-reported device result. Exact model, iOS version, app-closed state, tap behavior and delivery latency were not recorded.
 
 ## Deployment
 
@@ -34,7 +34,8 @@ Existing posts are seeded on opt-in; unrelated posts are marked seen. Temporary 
 
 ## Production acceptance checklist
 
-- [ ] Functions deployed and configured on the existing Netlify site
+- [x] Functions deployed and configured on the existing Netlify site
+- [x] New Sheet announcement received on iPhone as a Campus Today notification (Gavin report)
 - [ ] iPhone installed app: allow permission, test with app closed, tap alert
 - [ ] Android: allow permission, test with app closed, tap alert
 - [ ] New General post reaches opted-in devices

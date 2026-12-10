@@ -18,7 +18,7 @@ The live application may lag behind this source folder until a new deployment is
 - Phone, tablet, and desktop layouts
 - Installable app metadata and a service worker that caches the application shell
 
-Phone push notifications now have a local Netlify Functions implementation. Production configuration and real-device acceptance remain pending. See [Phone notification setup](docs/PHONE-NOTIFICATIONS.md). Preferences remain specific to each browser/device.
+Phone push notifications run on Netlify Functions and Blobs. Gavin confirmed receiving a newly created announcement on his iPhone from Campus Today. PR #9 is merged and deployed from main as of December 10, 2026. Android delivery and the remaining device checks are not yet verified. See [Phone notification setup](docs/PHONE-NOTIFICATIONS.md). Preferences remain specific to each browser/device.
 
 ## Run locally
 
@@ -124,7 +124,7 @@ After deployment, test the live URL, refresh both feeds, open event details, and
 
 ## Known limitations
 
-Push delivery code is implemented locally but has not yet passed a production device test. Preferences are specific to a browser. Actual device compatibility, keyboard focus behavior, and installation/offline flows require manual testing. Browser date/time handling outside the campus time zone needs further verification. Application logic remains concentrated in app.js, and modular decomposition is a future maintainability improvement.
+Push delivery is deployed with iPhone receipt reported by Gavin; Android and the full production acceptance matrix remain unverified. Preferences are specific to a browser. Actual device compatibility, keyboard focus behavior, and installation/offline flows require manual testing. Browser date/time handling outside the campus time zone needs further verification. Application logic remains concentrated in app.js, and modular decomposition is a future maintainability improvement.
 
 ## Deploying the notification-enabled revision
 
